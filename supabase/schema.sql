@@ -1,0 +1,14 @@
+create table posts (id text primary key, data jsonb not null, published boolean default true, created_at timestamptz default now());
+create table settings (key text primary key, value jsonb not null);
+create table messages (id bigint generated always as identity primary key, name text, phone text, email text, message text, created_at timestamptz default now());
+alter table posts enable row level security; alter table settings enable row level security; alter table messages enable row level security;
+create policy "lecture articles" on posts for select using (published or auth.role() = 'authenticated');
+create policy "admin articles" on posts for all to authenticated using (true) with check (true);
+create policy "lecture reglages" on settings for select using (true);
+create policy "admin reglages" on settings for all to authenticated using (true) with check (true);
+create policy "envoi message" on messages for insert to anon, authenticated with check (true);
+create policy "admin lit messages" on messages for select to authenticated using (true);
+create policy "admin supprime messages" on messages for delete to authenticated using (true);
+insert into storage.buckets (id, name, public) values ('images', 'images', true) on conflict do nothing;
+create policy "images lecture" on storage.objects for select using (bucket_id = 'images');
+create policy "images admin" on storage.objects for insert to authenticated with check (bucket_id = 'images');

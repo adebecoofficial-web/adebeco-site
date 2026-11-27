@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADEBECO-ASBL — Agir pour le bien‑être communautaire</title>
+  <meta name="description" content="ADEBECO-ASBL — Éduquer, protéger et soigner pour des communautés inclusives, autonomes et durables en République Démocratique du Congo." />
+
+  <!-- Polices Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Arima:wght@500;600;700&family=Inter:wght@300;400;500;600;700&family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="config.js"></script>
+
+  <!-- Styles personnalisés et styles éditoriaux -->
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #1e293b;
+      background-color: #ffffff;
+    }
+
+    h1, h2, h3, .font-title {
+      font-family: 'Arima', 'Roboto Condensed', sans-serif;
+    }
+
+    .hero-overlay {
+      background: linear-gradient(135deg, rgba(14, 26, 37, 0.78) 0%, rgba(45, 109, 169, 0.62) 100%);
+    }
+
+    .banner-overlay {
+      background: linear-gradient(90deg, rgba(14, 26, 37, 0.85) 0%, rgba(45, 109, 169, 0.72) 100%);
+    }
+
+    .modal-backdrop {
+      background-color: rgba(14, 26, 37, 0.75);
+      backdrop-filter: blur(4px);
+    }
+
+    /* Styles éditoriaux pour les billets de blog, légendes, citations et signatures */
+    .article-editorial-body p {
+      margin-bottom: 1.15rem;
+      line-height: 1.85;
+      color: #334155;
+    }
+
+    .article-editorial-body p.drop-cap::first-letter {
+      float: left;
+      font-family: 'Arima', serif;
+      font-size: 3.1rem;
+      line-height: 0.85;
+      padding-right: 0.6rem;
+      padding-top: 0.15rem;
+      font-weight: 700;
+      color: #2d6da9;
+    }
+
+    .article-editorial-body h4 {
+      margin-top: 1.85rem;
+      margin-bottom: 0.75rem;
+      font-family: 'Arima', cursive;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #2d6da9;
+    }
+
+    .article-editorial-body blockquote {
+      margin: 1.5rem 0;
+      padding: 1rem 1.35rem;
+      border-left: 4px solid #2d6da9;
+      background-color: #f0f7ff;
+      border-radius: 0 0.75rem 0.75rem 0;
+      font-style: italic;
+      color: #1e293b;
+    }
+
+    .article-editorial-body ul {
+      margin: 1rem 0 1.35rem 1.25rem;
+      list-style-type: disc;
+      color: #334155;
+    }
+
+    .article-editorial-body ul li {
+      margin-bottom: 0.45rem;
+      line-height: 1.7;
+    }
+
+    .article-editorial-body figure {
+      margin: 1.85rem 0;
+    }
+
+    .article-editorial-body figcaption {
+      margin-top: 0.65rem;
+      padding-left: 0.75rem;
+      border-left: 2px solid #2d6da9;
+      font-size: 0.875rem;
+      font-style: italic;
+      color: #475569;
+    }
+
+    .admin-card-shadow {
+      box-shadow: 0 25px 50px -12px rgba(14, 26, 37, 0.45);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-brand-blue selection:text-white">
+
+  <!-- ==================== BARRE DE NAVIGATION ==================== -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo & Nom -->
+        <a href="#accueil" class="flex items-center gap-3 group">
+          <img
+            src="https://files.cdn-files-a.com/uploads/12197354/400_filter_nobg_6a2ec8881d95d.png"
+            onerror="this.onerror=null;this.src='https://placehold.co/80x80/2d6da9/ffffff?text=ADEBECO';"
+            alt="Logo ADEBECO-ASBL"
+            class="h-12 w-12 object-contain rounded-lg transition-transform group-hover:scale-105"
+          />
+          <div>
+            <span class="block font-condensed font-bold text-xl tracking-wide text-brand-dark">ADEBECO-ASBL</span>
+            <span data-i18n="nav_tagline" class="block text-xs text-brand-blue font-medium">Bien‑être communautaire • Nord‑Kivu</span>
+          </div>
+        </a>
+
+        <!-- Menu Desktop -->
+        <nav class="hidden lg:flex items-center gap-6">
+          <a href="#accueil" data-i18n="nav_home" class="text-sm font-semibold text-slate-700 hover:text-brand-blue transition-colors">Accueil</a>
+          <a href="#apropos" data-i18n="nav_about" class="text-sm font-semibold text-slate-700 hover:text-brand-blue transition-colors">À propos</a>
+          <a href="#axes" data-i18n="nav_axes" class="text-sm font-semibold text-slate-700 hover:text-brand-blue transition-colors">Nos 7 axes</a>
+          <a href="#realisations" data-i18n="nav_projects" class="text-sm font-semibold text-slate-700 hover:text-brand-blue transition-colors">Nos réalisations</a>
+          <a href="#projet-en-cours" data-i18n="nav_ongoing_project" class="text-sm font-semibold text-slate-700 hover:text-brand-blue transition-colors">Projet en cours</a>
+          <a href="#temoignages" data-i18n="nav_testimonials" class="text-sm font-semibold text-slate-700 hover:text-brand-blue transition-colors">Témoignages</a>
+          <a href="#contact" data-i18n="nav_contact" class="text-sm font-semibold text-slate-700 hover:text-brand-blue transition-colors">Contact</a>
+        </nav>
+
+        <!-- Sélecteur de langue FR | EN + Bouton Mobile -->
+        <div class="flex items-center gap-3">
+          <div class="inline-flex items-center bg-slate-100 rounded-full p-1 border border-slate-200" role="group" aria-label="Sélecteur de langue">
+            <button type="button" id="btnLangFr" onclick="setLanguage('fr')" class="px-3 py-1 rounded-full text-xs font-bold transition-all bg-brand-blue text-white shadow-sm">FR</button>
+            <button type="button" id="btnLangEn" onclick="setLanguage('en')" class="px-3 py-1 rounded-full text-xs font-bold transition-all text-slate-600 hover:text-brand-dark">EN</button>
+          </div>
+
+          <button id="mobileMenuBtn" type="button" class="lg:hidden p-2.5 rounded-xl text-slate-700 hover:bg-slate-100 focus:outline-none" aria-label="Menu">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menu Mobile -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-slate-200 px-4 pt-3 pb-5 space-y-2 shadow-lg">
+      <a href="#accueil" data-i18n="nav_home" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-base font-semibold text-slate-800 hover:bg-slate-100">Accueil</a>
+      <a href="#apropos" data-i18n="nav_about" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-base font-semibold text-slate-800 hover:bg-slate-100">À propos</a>
+      <a href="#axes" data-i18n="nav_axes" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-base font-semibold text-slate-800 hover:bg-slate-100">Nos 7 axes</a>
+      <a href="#realisations" data-i18n="nav_projects" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-base font-semibold text-slate-800 hover:bg-slate-100">Nos réalisations</a>
+      <a href="#projet-en-cours" data-i18n="nav_ongoing_project" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-base font-semibold text-slate-800 hover:bg-slate-100">Projet en cours</a>
+      <a href="#temoignages" data-i18n="nav_testimonials" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-base font-semibold text-slate-800 hover:bg-slate-100">Témoignages</a>
+      <a href="#contact" data-i18n="nav_contact" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-base font-semibold text-slate-800 hover:bg-slate-100">Contact</a>
+    </div>
+  </header>
+
+  <!-- ==================== 1. SECTION HERO ==================== -->
+  <section id="accueil" class="relative min-h-[88vh] flex items-center justify-center pt-20 overflow-hidden">
+    <img
+      src="https://files.cdn-files-a.com/uploads/12197354/2000_6a2ec81dd873c.jpg"
+      onerror="this.onerror=null;this.src='https://placehold.co/1600x900/0e1a25/ffffff?text=ADEBECO-ASBL+Goma+Nord-Kivu';"
+      alt="Action communautaire ADEBECO au Nord-Kivu"
+      class="absolute inset-0 w-full h-full object-cover object-center"
+    />
+    <div class="hero-overlay absolute inset-0"></div>
+
+    <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center text-white py-16">
+      <span data-i18n="hero_badge" class="inline-block px-4 py-1.5 mb-6 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 text-xs sm:text-sm font-semibold tracking-wider uppercase">
+        Association Sans But Lucratif • Goma, RD Congo
+      </span>
+      <h1 data-i18n="hero_title" class="text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6">
+        ADEBECO - Agir pour le bien‑être communautaire
+      </h1>
+      <div class="w-24 h-1 bg-white/80 mx-auto rounded-full mb-6"></div>
+      <p data-i18n="hero_subtitle" class="text-lg sm:text-2xl text-slate-100 font-light max-w-3xl mx-auto leading-relaxed mb-10">
+        Éduquer, protéger et soigner pour des communautés inclusives, autonomes et durables en République Démocratique du Congo.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <a href="#realisations" data-i18n="hero_cta_primary" class="px-7 py-3.5 rounded-xl bg-brand-blue hover:bg-brand-accent text-white font-semibold shadow-lg transition-all">
+          Découvrir nos réalisations
+        </a>
+        <a href="#contact" data-i18n="hero_cta_secondary" class="px-7 py-3.5 rounded-xl bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/40 text-white font-semibold transition-all">
+          Nous contacter
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 2. SECTION À PROPOS ==================== -->
+  <section id="apropos" class="py-20 sm:py-24 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Image -->
+        <div class="lg:col-span-5">
+          <div class="relative rounded-2xl overflow-hidden shadow-xl border border-slate-200 bg-white">
+            <img
+              src="https://files.cdn-files-a.com/uploads/12197354/2000_6a2ed5e7ae02f.jpg"
+              onerror="this.onerror=null;this.src='https://placehold.co/800x900/2d6da9/ffffff?text=A+Propos+ADEBECO';"
+              alt="À propos de l'ADEBECO"
+              class="w-full h-[380px] sm:h-[460px] object-cover"
+            />
+            <div class="absolute bottom-4 left-4 right-4 bg-white/95 backdrop-blur-sm p-4 rounded-xl shadow-md border border-slate-100">
+              <p data-i18n="about_zone_label" class="text-xs font-bold uppercase tracking-wider text-brand-blue">Zones d'intervention</p>
+              <p data-i18n="about_zone_value" class="text-sm font-semibold text-slate-800 mt-0.5">Goma, Nyiragongo, Rutshuru, Masisi et Grand Walikale</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Texte -->
+        <div class="lg:col-span-7">
+          <span data-i18n="about_kicker" class="text-sm font-bold uppercase tracking-wider text-brand-blue">Notre identité & mission</span>
+          <h2 data-i18n="about_title" class="text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-dark mt-2 mb-5">
+            À propos de l’ADEBECO
+          </h2>
+          <div class="w-20 h-1 bg-brand-blue rounded-full mb-6"></div>
+          <p data-i18n="about_text" class="text-base sm:text-lg text-slate-700 leading-relaxed mb-8">
+            ADEBECO est une ASBL humanitaire basée à Goma, engagée dans le développement communautaire au Nord‑Kivu (Goma, Nyiragongo, Rutshuru, Masisi et grand Walikale). Nous accompagnons des projets à impact social, culturel et éducatif en renforçant la collaboration entre acteurs locaux et en soutenant les initiatives citoyennes. Notre action couvre la protection de l’enfant, la promotion des droits de la femme, l’amélioration du bien‑être sanitaire et le renforcement de la cohésion sociale. À travers des écoles communautaires, centres médicaux, sites écologiques, fermes avicoles et centres d’encadrement, nous construisons une communauté plus sûre, inclusive et durable.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="p-4 rounded-xl bg-white border border-slate-200/80 shadow-sm">
+              <div class="text-2xl font-bold text-brand-blue font-title">5+</div>
+              <div data-i18n="about_stat_1" class="text-xs sm:text-sm text-slate-600 font-medium mt-1">Territoires & villes couverts au Nord‑Kivu</div>
+            </div>
+            <div class="p-4 rounded-xl bg-white border border-slate-200/80 shadow-sm">
+              <div class="text-2xl font-bold text-brand-blue font-title">7</div>
+              <div data-i18n="about_stat_2" class="text-xs sm:text-sm text-slate-600 font-medium mt-1">Axes d'intervention communautaire</div>
+            </div>
+            <div class="p-4 rounded-xl bg-white border border-slate-200/80 shadow-sm">
+              <div class="text-2xl font-bold text-brand-blue font-title">100%</div>
+              <div data-i18n="about_stat_3" class="text-xs sm:text-sm text-slate-600 font-medium mt-1">Engagement citoyen & proximité locale</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. SECTION NOS 7 AXES D'ACTION ==================== -->
+  <section id="axes" class="py-20 sm:py-24 bg-white border-t border-slate-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span data-i18n="axes_kicker" class="text-sm font-bold uppercase tracking-wider text-brand-blue">Domaines d'intervention</span>
+        <h2 data-i18n="axes_title" class="text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-dark mt-2">
+          Nos 7 axes d’action
+        </h2>
+        <div class="w-20 h-1 bg-brand-blue mx-auto rounded-full mt-4 mb-5"></div>
+        <p data-i18n="axes_subtitle" class="text-slate-600 text-base sm:text-lg">
+          Une approche intégrée au service des communautés vulnérables du Nord‑Kivu pour un impact durable.
+        </p>
+      </div>
+
+      <!-- Grille des 7 axes (rendue dynamiquement selon la langue FR/EN) -->
+      <div id="axesGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. SECTION NOS RÉALISATIONS (BILLETS DE BLOG + ADMIN DISCRET) ==================== -->
+  <section id="realisations" class="py-20 sm:py-24 bg-slate-50 border-t border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- En-tête de section -->
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <span data-i18n="projects_kicker" class="text-sm font-bold uppercase tracking-wider text-brand-blue">Journal de terrain & impact</span>
+          <h2 data-i18n="projects_title" class="text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-dark mt-2">
+            Nos réalisations
+          </h2>
+          <div class="w-20 h-1 bg-brand-blue rounded-full mt-4"></div>
+        </div>
+
+        <!-- Zone d'action Admin : STRICTEMENT MASQUÉE pour les visiteurs normaux -->
+        
+      </div>
+
+      <!-- Barre de filtres par catégorie -->
+      <div id="categoryFilters" class="flex flex-wrap items-center gap-2.5 mb-10"></div>
+
+      <!-- Grille des billets de blog -->
+      <div id="blogGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+    </div>
+  </section>
+
+  <!-- ==================== 4B. SECTION PROJET EN COURS (CONSTRUCTION D'UN ORPHELINAT) ==================== -->
+  <section id="projet-en-cours" class="py-20 sm:py-24 bg-white border-t border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span data-i18n="ongoing_kicker" class="inline-block px-3.5 py-1 rounded-full bg-brand-blue/10 text-brand-blue text-xs font-bold uppercase tracking-wider">
+          Projet phare en cours
+        </span>
+        <h2 data-i18n="ongoing_title" class="text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-dark mt-3">
+          Construction d’un orphelinat communautaire
+        </h2>
+        <div class="w-20 h-1 bg-brand-blue mx-auto rounded-full mt-4 mb-5"></div>
+        <p data-i18n="ongoing_subtitle" class="text-slate-600 text-base sm:text-lg">
+          Offrir un foyer sûr, digne et protecteur aux enfants orphelins et vulnérables du Nord‑Kivu.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-slate-50 rounded-2xl p-6 sm:p-10 border border-slate-200/80 shadow-sm">
+        <!-- Visuel du projet -->
+        <div class="lg:col-span-6">
+          <div class="relative rounded-2xl overflow-hidden shadow-md border border-slate-200 bg-white">
+            <img
+              src="https://files.cdn-files-a.com/uploads/12197354/800_6a2ff1e632ebe.jpg"
+              onerror="this.onerror=null;this.src='https://placehold.co/900x600/2d6da9/ffffff?text=Projet+Orphelinat+ADEBECO';"
+              alt="Construction d'un orphelinat ADEBECO-ASBL"
+              class="w-full h-72 sm:h-96 object-cover"
+            />
+            <span data-i18n="ongoing_badge" class="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-brand-dark/85 text-white text-xs font-bold tracking-wide">
+              En chantier • Nord‑Kivu, RDC
+            </span>
+          </div>
+          <p data-i18n="ongoing_caption" class="mt-3 pl-3 border-l-2 border-brand-blue text-xs sm:text-sm italic text-slate-600">
+            Projet prioritaire d'hébergement, d'encadrement éducatif et de protection de l'enfance porté par ADEBECO-ASBL.
+          </p>
+        </div>
+
+        <!-- Détails & Avancement -->
+        <div class="lg:col-span-6 space-y-6">
+          <div>
+            <h3 data-i18n="ongoing_heading" class="text-2xl sm:text-3xl font-bold text-brand-dark mb-3">
+              Un refuge durable pour l’enfance vulnérable
+            </h3>
+            <p data-i18n="ongoing_desc" class="text-sm sm:text-base text-slate-700 leading-relaxed">
+              Face aux besoins croissants d'accueil et de protection des enfants séparés ou orphelins dans la région, ADEBECO-ASBL mène actuellement un projet de construction d'orphelinat structuré autour de dortoirs sécurisés, d'espaces d'étude, d'une infirmerie de proximité et d'aires de loisirs éducatifs.
+            </p>
+          </div>
+
+          <!-- Barre de progression du chantier -->
+          <div class="p-4 rounded-xl bg-white border border-slate-200/90 space-y-2">
+            <div class="flex items-center justify-between text-xs sm:text-sm font-bold">
+              <span data-i18n="ongoing_progress_label" class="text-brand-dark">État d'avancement du projet</span>
+              <span class="text-brand-blue">45%</span>
+            </div>
+            <div class="w-full h-3 rounded-full bg-slate-200 overflow-hidden">
+              <div class="h-full bg-brand-blue rounded-full" style="width: 45%;"></div>
+            </div>
+            <p data-i18n="ongoing_progress_note" class="text-xs text-slate-500">
+              Préparation du site, sécurisation foncière et mobilisation des partenaires techniques & financiers.
+            </p>
+          </div>
+
+          <!-- Points clés -->
+          <ul class="space-y-2.5 text-sm text-slate-700">
+            <li class="flex items-start gap-2.5">
+              <span class="text-brand-blue font-bold">✓</span>
+              <span data-i18n="ongoing_point_1">Hébergement sécurisé et accompagnement psychosocial quotidien pour les enfants.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-brand-blue font-bold">✓</span>
+              <span data-i18n="ongoing_point_2">Accès continu à la scolarité, à la nutrition équilibrée et aux soins de santé.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-brand-blue font-bold">✓</span>
+              <span data-i18n="ongoing_point_3">Ouvert aux partenariats institutionnels, dons matériels, techniques et financiers.</span>
+            </li>
+          </ul>
+
+          <div class="pt-2 flex flex-wrap items-center gap-3">
+            <a href="#contact" onclick="prefillProjectInquiry()" data-i18n="ongoing_cta" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-blue hover:bg-brand-accent text-white text-sm font-bold shadow-md transition-all">
+              Soutenir ce projet →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. BANNIÈRE COHÉSION SOCIALE ==================== -->
+  <section class="relative py-24 sm:py-32 overflow-hidden">
+    <img
+      src="https://files.cdn-files-a.com/uploads/12197354/2000_6a2ed69a679e4.jpg"
+      onerror="this.onerror=null;this.src='https://placehold.co/1600x700/2d6da9/ffffff?text=Cohesion+Sociale+ADEBECO';"
+      alt="Cohésion sociale au Nord-Kivu"
+      class="absolute inset-0 w-full h-full object-cover object-center"
+    />
+    <div class="banner-overlay absolute inset-0"></div>
+
+    <div class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 text-center text-white">
+      <div class="bg-brand-dark/55 backdrop-blur-md border border-white/20 rounded-2xl p-8 sm:p-12 shadow-2xl">
+        <h2 data-i18n="banner_title" class="text-2xl sm:text-4xl font-bold mb-4">
+          Ensemble, renforçons la cohésion sociale
+        </h2>
+        <div class="w-16 h-1 bg-white/80 mx-auto rounded-full mb-5"></div>
+        <p data-i18n="banner_subtitle" class="text-base sm:text-xl text-slate-100 leading-relaxed">
+          Des actions concrètes pour la santé, l’éducation et la protection des plus vulnérables.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. SECTION TÉMOIGNAGES ==================== -->
+  <section id="temoignages" class="py-20 sm:py-24 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span data-i18n="testimonials_kicker" class="text-sm font-bold uppercase tracking-wider text-brand-blue">Paroles de bénéficiaires</span>
+        <h2 data-i18n="testimonials_title" class="text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-dark mt-2">
+          Témoignages
+        </h2>
+        <div class="w-20 h-1 bg-brand-blue mx-auto rounded-full mt-4"></div>
+      </div>
+
+      <!-- Carrousel interactif -->
+      <div class="relative bg-slate-50 rounded-2xl border border-slate-200/80 shadow-md overflow-hidden">
+        <div id="testimonialSlide" class="grid grid-cols-1 md:grid-cols-12 items-stretch"></div>
+
+        <!-- Contrôles Précédent / Suivant & Indicateurs -->
+        <div class="flex items-center justify-between px-6 py-4 bg-white border-t border-slate-200/80">
+          <div id="testimonialDots" class="flex items-center gap-2"></div>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="prevTestimonial()" class="p-2.5 rounded-xl border border-slate-200 hover:bg-brand-blue hover:text-white text-slate-700 transition-colors" aria-label="Témoignage précédent">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+            <button type="button" onclick="nextTestimonial()" class="p-2.5 rounded-xl border border-slate-200 hover:bg-brand-blue hover:text-white text-slate-700 transition-colors" aria-label="Témoignage suivant">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 7. SECTION CONTACT ==================== -->
+  <section id="contact" class="py-20 sm:py-24 bg-slate-50 border-t border-slate-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <span data-i18n="contact_kicker" class="text-sm font-bold uppercase tracking-wider text-brand-blue">Restons en lien</span>
+        <h2 data-i18n="contact_title" class="text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-dark mt-2">
+          Contact
+        </h2>
+        <div class="w-20 h-1 bg-brand-blue mx-auto rounded-full mt-4"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Coordonnées & Carte -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200/80 space-y-5">
+            <div>
+              <h3 data-i18n="contact_info_heading" class="text-lg font-bold text-brand-dark mb-3">Informations de Contact</h3>
+              <ul class="space-y-3 text-sm sm:text-base">
+                <li>
+                  <a href="mailto:adebecordc@gmail.com" class="flex items-center gap-3 text-slate-700 hover:text-brand-blue font-medium">
+                    <span class="w-9 h-9 rounded-lg bg-brand-blue/10 text-brand-blue flex items-center justify-center shrink-0">✉</span>
+                    <span>adebecordc@gmail.com</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="https://wa.me/243990515511" target="_blank" rel="noopener" class="flex items-center gap-3 text-slate-700 hover:text-brand-blue font-medium">
+                    <span class="w-9 h-9 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">💬</span>
+                    <span><strong dir="ltr">+243-990515511</strong> — Fortune Bauma</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="tel:+243970661272" class="flex items-center gap-3 text-slate-700 hover:text-brand-blue font-medium">
+                    <span class="w-9 h-9 rounded-lg bg-brand-blue/10 text-brand-blue flex items-center justify-center shrink-0">📞</span>
+                    <span><strong dir="ltr">+243-970661272</strong> — Madame FEZA MBASWA</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+
+            <div class="pt-4 border-t border-slate-100">
+              <h4 data-i18n="contact_address_heading" class="text-sm font-bold uppercase tracking-wider text-slate-500 mb-2">Adresse & Horaires</h4>
+              <p data-i18n="contact_address_value" class="text-sm text-slate-700 leading-relaxed">
+                N°17, Av. Mokoto, Q. Mabanga Sud, Com. Karisimbi, ville de Goma, Nord-Kivu, RD Congo
+              </p>
+              <p data-i18n="contact_hours_value" class="text-sm text-brand-blue font-semibold mt-2">
+                Lundi au Vendredi — de 8h00 à 16h00
+              </p>
+            </div>
+
+            <!-- Réseaux sociaux dans la section Contact -->
+            <div class="pt-4 border-t border-slate-100">
+              <h4 data-i18n="contact_socials_heading" class="text-sm font-bold uppercase tracking-wider text-slate-500 mb-3">Réseaux sociaux</h4>
+              <div id="contactSocialLinks" class="flex flex-wrap items-center gap-2.5"></div>
+            </div>
+          </div>
+
+          <!-- Carte Google Maps Goma -->
+          <div class="rounded-2xl overflow-hidden shadow-sm border border-slate-200/80 h-60 bg-slate-200">
+            <iframe
+              title="Localisation ADEBECO-ASBL Goma"
+              class="w-full h-full border-0"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://maps.google.com/maps?q=Mabanga%20Sud%2C%20Karisimbi%2C%20Goma%2C%20Nord-Kivu&t=&z=14&ie=UTF8&iwloc=&output=embed">
+            </iframe>
+          </div>
+        </div>
+
+        <!-- Formulaire de contact -->
+        <div class="lg:col-span-7 bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200/80">
+          <h3 data-i18n="contact_form_title" class="text-xl sm:text-2xl font-bold text-brand-dark mb-2">Envoyez-nous un message</h3>
+          <p data-i18n="contact_form_subtitle" class="text-sm text-slate-600 mb-6">
+            Partenaires, donateurs ou membres de la communauté : notre équipe vous répond dans les plus brefs délais.
+          </p>
+
+          <form id="contactForm" class="space-y-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label data-i18n="form_name_label" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Nom complet *</label>
+                <input type="text" id="contactName" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 outline-none text-sm" placeholder="Votre nom" />
+              </div>
+              <div>
+                <label data-i18n="form_phone_label" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Téléphone</label>
+                <input type="tel" id="contactPhone" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 outline-none text-sm" placeholder="+243 ..." />
+              </div>
+            </div>
+
+            <div>
+              <label data-i18n="form_email_label" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Adresse e-mail *</label>
+              <input type="email" id="contactEmail" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 outline-none text-sm" placeholder="exemple@domaine.org" />
+            </div>
+
+            <div>
+              <label data-i18n="form_message_label" class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Message *</label>
+              <textarea id="contactMessage" rows="5" required class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-brand-blue focus:ring-2 focus:ring-brand-blue/20 outline-none text-sm" placeholder="Votre message ou proposition de partenariat..."></textarea>
+            </div>
+
+            <button type="submit" data-i18n="form_submit_btn" class="w-full py-3.5 px-6 rounded-xl bg-brand-blue hover:bg-brand-accent text-white font-semibold shadow-md transition-all">
+              Contactez-nous
+            </button>
+          </form>
+
+          <div id="contactFeedback" class="hidden mt-4 p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-medium"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 8. PIED DE PAGE ==================== -->
+  <footer class="bg-brand-dark text-white py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-white/10">
+        <div class="flex items-center gap-3">
+          <img
+            src="https://files.cdn-files-a.com/uploads/12197354/400_filter_nobg_6a2ec8881d95d.png"
+            onerror="this.onerror=null;this.src='https://placehold.co/64x64/2d6da9/ffffff?text=ADEBECO';"
+            alt="Logo ADEBECO"
+            class="h-10 w-10 object-contain bg-white/10 p-1 rounded-lg"
+          />
+          <div>
+            <span class="font-condensed font-bold text-lg tracking-wide">ADEBECO-ASBL</span>
+            <p data-i18n="footer_slogan" class="text-xs text-slate-400">Agir pour le bien‑être communautaire • Nord‑Kivu, RDC</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-5 text-sm text-slate-300">
+          <a href="#accueil" data-i18n="nav_home" class="hover:text-white transition-colors">Accueil</a>
+          <a href="#apropos" data-i18n="nav_about" class="hover:text-white transition-colors">À propos</a>
+          <a href="#axes" data-i18n="nav_axes" class="hover:text-white transition-colors">Nos 7 axes</a>
+          <a href="#realisations" data-i18n="nav_projects" class="hover:text-white transition-colors">Nos réalisations</a>
+          <a href="#projet-en-cours" data-i18n="nav_ongoing_project" class="hover:text-white transition-colors">Projet en cours</a>
+          <a href="#temoignages" data-i18n="nav_testimonials" class="hover:text-white transition-colors">Témoignages</a>
+          <a href="#contact" data-i18n="nav_contact" class="hover:text-white transition-colors">Contact</a>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <!-- Double-clic discret sur ce copyright pour déverrouiller l'accès Rédaction/Admin -->
+        <p id="secretAdminTrigger" title="" class="select-none cursor-default">
+          Copyright © 2026 Tous droits réservés — ADEBECO-ASBL
+        </p>
+        <div id="footerSocialLinks" class="flex items-center gap-2"></div>
+        <p data-i18n="footer_location">Goma, Province du Nord-Kivu • République Démocratique du Congo</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODALE LECTURE D'ARTICLE (BILLET DE BLOG) ==================== -->
+  <div id="readerModal" class="hidden fixed inset-0 z-50 modal-backdrop flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white w-full max-w-3xl rounded-2xl shadow-2xl overflow-hidden my-8 border border-slate-200">
+      <!-- Barre supérieure -->
+      <div class="flex items-center justify-between px-6 py-4 bg-slate-50 border-b border-slate-200">
+        <div class="flex items-center gap-2">
+          <span id="readerCategory" class="px-3 py-1 rounded-full bg-brand-blue/10 text-brand-blue text-xs font-bold uppercase"></span>
+          <span id="readerDate" class="text-xs text-slate-500 font-medium"></span>
+        </div>
+        <button type="button" onclick="closeReaderModal()" class="p-2 rounded-xl text-slate-500 hover:bg-slate-200/70 hover:text-slate-800 transition-colors" aria-label="Fermer">
+          ✕
+        </button>
+      </div>
+
+      <!-- Corps de l'article -->
+      <div class="p-6 sm:p-10 max-h-[82vh] overflow-y-auto">
+        <div class="text-xs font-semibold text-brand-blue uppercase tracking-wider mb-2" id="readerLocation"></div>
+        <h2 id="readerTitle" class="text-2xl sm:text-4xl font-bold text-brand-dark leading-tight mb-4"></h2>
+
+        <!-- Signature d'en-tête de l'auteur -->
+        <div id="readerTopSignature" class="flex items-center gap-3 py-3 px-4 mb-6 rounded-xl bg-slate-50 border border-slate-200/80 text-xs sm:text-sm"></div>
+
+        <!-- Image de couverture -->
+        <figure class="mb-8">
+          <img id="readerCoverImg" src="" alt="" class="w-full max-h-[420px] object-cover rounded-2xl shadow-md" />
+          <figcaption id="readerCoverCaption" class="hidden mt-2.5 pl-3 border-l-2 border-brand-blue text-xs sm:text-sm italic text-slate-600"></figcaption>
+        </figure>
+
+        <!-- Contenu riche : paragraphes formatés, sous-titres, citations, photos avec légendes et vidéos -->
+        <div id="readerBody" class="article-editorial-body text-sm sm:text-base"></div>
+
+        <!-- Signature officielle de l'auteur en fin d'article -->
+        <div id="readerBottomSignature" class="mt-10 pt-6 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-slate-50/80 p-5 rounded-2xl"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODALE ESPACE ADMIN & RÉDACTION ==================== -->
+  <script>
+    // ---------- 1. DICTIONNAIRE BILINGUE FR / EN ----------
+    const I18N = {
+      fr: {
+        nav_tagline: "Bien‑être communautaire • Nord‑Kivu",
+        nav_home: "Accueil",
+        nav_about: "À propos",
+        nav_axes: "Nos 7 axes",
+        nav_projects: "Nos réalisations",
+        nav_ongoing_project: "Projet en cours",
+        nav_testimonials: "Témoignages",
+        nav_contact: "Contact",
+        hero_badge: "Association Sans But Lucratif • Goma, RD Congo",
+        hero_title: "ADEBECO - Agir pour le bien‑être communautaire",
+        hero_subtitle: "Éduquer, protéger et soigner pour des communautés inclusives, autonomes et durables en République Démocratique du Congo.",
+        hero_cta_primary: "Découvrir nos réalisations",
+        hero_cta_secondary: "Nous contacter",
+        about_kicker: "Notre identité & mission",
+        about_title: "À propos de l’ADEBECO",
+        about_zone_label: "Zones d'intervention",
+        about_zone_value: "Goma, Nyiragongo, Rutshuru, Masisi et Grand Walikale",
+        about_text: "ADEBECO est une ASBL humanitaire basée à Goma, engagée dans le développement communautaire au Nord‑Kivu (Goma, Nyiragongo, Rutshuru, Masisi et grand Walikale). Nous accompagnons des projets à impact social, culturel et éducatif en renforçant la collaboration entre acteurs locaux et en soutenant les initiatives citoyennes. Notre action couvre la protection de l’enfant, la promotion des droits de la femme, l’amélioration du bien‑être sanitaire et le renforcement de la cohésion sociale. À travers des écoles communautaires, centres médicaux, sites écologiques, fermes avicoles et centres d’encadrement, nous construisons une communauté plus sûre, inclusive et durable.",
+        about_stat_1: "Territoires & villes couverts au Nord‑Kivu",
+        about_stat_2: "Axes d'intervention communautaire",
+        about_stat_3: "Engagement citoyen & proximité locale",
+        axes_kicker: "Domaines d'intervention",
+        axes_title: "Nos 7 axes d’action",
+        axes_subtitle: "Une approche intégrée au service des communautés vulnérables du Nord‑Kivu pour un impact durable.",
+        projects_kicker: "Journal de terrain & impact",
+        projects_title: "Nos réalisations",
+        ongoing_kicker: "Projet phare en cours",
+        ongoing_title: "Construction d’un orphelinat communautaire",
+        ongoing_subtitle: "Offrir un foyer sûr, digne et protecteur aux enfants orphelins et vulnérables du Nord‑Kivu.",
+        ongoing_badge: "En chantier • Nord‑Kivu, RDC",
+        ongoing_caption: "Projet prioritaire d'hébergement, d'encadrement éducatif et de protection de l'enfance porté par ADEBECO-ASBL.",
+        ongoing_heading: "Un refuge durable pour l’enfance vulnérable",
+        ongoing_desc: "Face aux besoins croissants d'accueil et de protection des enfants séparés ou orphelins dans la région, ADEBECO-ASBL mène actuellement un projet de construction d'orphelinat structuré autour de dortoirs sécurisés, d'espaces d'étude, d'une infirmerie de proximité et d'aires de loisirs éducatifs.",
+        ongoing_progress_label: "État d'avancement du projet",
+        ongoing_progress_note: "Préparation du site, sécurisation foncière et mobilisation des partenaires techniques & financiers.",
+        ongoing_point_1: "Hébergement sécurisé et accompagnement psychosocial quotidien pour les enfants.",
+        ongoing_point_2: "Accès continu à la scolarité, à la nutrition équilibrée et aux soins de santé.",
+        ongoing_point_3: "Ouvert aux partenariats institutionnels, dons matériels, techniques et financiers.",
+        ongoing_cta: "Soutenir ce projet →",
+        admin_open_btn: "Espace Rédaction / Admin",
+        filter_all: "Tous les billets",
+        filter_education: "Éducation",
+        filter_sante: "Santé",
+        filter_autonomisation: "Autonomisation",
+        filter_protection: "Protection",
+        read_more: "Lire l'article complet →",
+        banner_title: "Ensemble, renforçons la cohésion sociale",
+        banner_subtitle: "Des actions concrètes pour la santé, l’éducation et la protection des plus vulnérables.",
+        testimonials_kicker: "Paroles de bénéficiaires",
+        testimonials_title: "Témoignages",
+        contact_kicker: "Restons en lien",
+        contact_title: "Contact",
+        contact_info_heading: "Informations de Contact",
+        contact_address_heading: "Adresse & Horaires",
+        contact_socials_heading: "Réseaux sociaux",
+        contact_address_value: "N°17, Av. Mokoto, Q. Mabanga Sud, Com. Karisimbi, ville de Goma, Nord-Kivu, RD Congo",
+        contact_hours_value: "Lundi au Vendredi — de 8h00 à 16h00",
+        contact_form_title: "Envoyez-nous un message",
+        contact_form_subtitle: "Partenaires, donateurs ou membres de la communauté : notre équipe vous répond dans les plus brefs délais.",
+        form_name_label: "Nom complet *",
+        form_phone_label: "Téléphone",
+        form_email_label: "Adresse e-mail *",
+        form_message_label: "Message *",
+        form_submit_btn: "Contactez-nous",
+        footer_slogan: "Agir pour le bien‑être communautaire • Nord‑Kivu, RDC",
+        footer_location: "Goma, Province du Nord-Kivu • République Démocratique du Congo"
+      },
+      en: {
+        nav_tagline: "Community Well‑Being • North Kivu",
+        nav_home: "Home",
+        nav_about: "About Us",
+        nav_axes: "Our 7 Pillars",
+        nav_projects: "Our Achievements",
+        nav_ongoing_project: "Ongoing Project",
+        nav_testimonials: "Testimonials",
+        nav_contact: "Contact",
+        hero_badge: "Non-Profit Organization • Goma, DR Congo",
+        hero_title: "ADEBECO - Acting for Community Well‑Being",
+        hero_subtitle: "Educating, protecting, and caring for inclusive, self-reliant, and sustainable communities in the Democratic Republic of the Congo.",
+        hero_cta_primary: "Explore Our Achievements",
+        hero_cta_secondary: "Contact Us",
+        about_kicker: "Our Identity & Mission",
+        about_title: "About ADEBECO",
+        about_zone_label: "Areas of Operation",
+        about_zone_value: "Goma, Nyiragongo, Rutshuru, Masisi, and Greater Walikale",
+        about_text: "ADEBECO is a humanitarian non-profit organization based in Goma, committed to community development in North Kivu (Goma, Nyiragongo, Rutshuru, Masisi, and greater Walikale). We support social, cultural, and educational impact projects by strengthening collaboration among local stakeholders and backing citizen initiatives. Our work covers child protection, women's rights advocacy, healthcare improvement, and social cohesion. Through community schools, medical centers, ecological sites, poultry farms, and youth support centers, we build a safer, more inclusive, and sustainable community.",
+        about_stat_1: "Territories & cities served in North Kivu",
+        about_stat_2: "Core community action pillars",
+        about_stat_3: "Grassroots engagement & local proximity",
+        axes_kicker: "Areas of Intervention",
+        axes_title: "Our 7 Pillars of Action",
+        axes_subtitle: "An integrated grassroots approach serving vulnerable communities in North Kivu for lasting impact.",
+        projects_kicker: "Field Reports & Impact",
+        projects_title: "Our Achievements",
+        ongoing_kicker: "Flagship Ongoing Project",
+        ongoing_title: "Construction of a Community Orphanage",
+        ongoing_subtitle: "Providing a safe, dignified, and protective home for orphaned and vulnerable children in North Kivu.",
+        ongoing_badge: "In Progress • North Kivu, DRC",
+        ongoing_caption: "Priority housing, educational support, and child protection project led by ADEBECO-ASBL.",
+        ongoing_heading: "A Lasting Haven for Vulnerable Children",
+        ongoing_desc: "Facing growing needs for care and protection of separated or orphaned children in the region, ADEBECO-ASBL is currently building an orphanage structured around safe dormitories, study spaces, a local clinic, and educational play areas.",
+        ongoing_progress_label: "Project Progress",
+        ongoing_progress_note: "Site preparation, land security, and mobilization of technical and financial partners.",
+        ongoing_point_1: "Safe housing and daily psychosocial care for children.",
+        ongoing_point_2: "Ongoing access to schooling, balanced nutrition, and healthcare.",
+        ongoing_point_3: "Open to institutional partnerships, in-kind, technical, and financial support.",
+        ongoing_cta: "Support This Project →",
+        admin_open_btn: "Editorial / Admin Studio",
+        filter_all: "All Posts",
+        filter_education: "Education",
+        filter_sante: "Health",
+        filter_autonomisation: "Empowerment",
+        filter_protection: "Protection",
+        read_more: "Read full article →",
+        banner_title: "Together, Let’s Strengthen Social Cohesion",
+        banner_subtitle: "Concrete actions for health, education, and the protection of the most vulnerable.",
+        testimonials_kicker: "Voices from the Community",
+        testimonials_title: "Testimonials",
+        contact_kicker: "Get in Touch",
+        contact_title: "Contact",
+        contact_info_heading: "Contact Information",
+        contact_address_heading: "Address & Opening Hours",
+        contact_socials_heading: "Follow Us on Social Media",
+        contact_address_value: "No. 17, Mokoto Ave., Mabanga Sud, Karisimbi, City of Goma, North Kivu, DR Congo",
+        contact_hours_value: "Monday to Friday — 8:00 AM to 4:00 PM",
+        contact_form_title: "Send Us a Message",
+        contact_form_subtitle: "International partners, donors, or community members: our team will respond promptly.",
+        form_name_label: "Full Name *",
+        form_phone_label: "Phone Number",
+        form_email_label: "Email Address *",
+        form_message_label: "Message *",
+        form_submit_btn: "Contact Us",
+        footer_slogan: "Acting for Community Well‑Being • North Kivu, DRC",
+        footer_location: "Goma, North Kivu Province • Democratic Republic of the Congo"
+      }
+    };
+
+    // ---------- 2. LES 7 AXES D'ACTION AVEC PHOTOS ----------
+    const ACTION_AXES = [
+      {
+        num: "01",
+        img: "https://files.cdn-files-a.com/uploads/12197354/800_6a2ff1e632ebe.jpg",
+        title: { fr: "Protection de l'enfant", en: "Child Protection" },
+        desc: {
+          fr: "Accompagnement psychosocial, prévention des violences et prise en charge des enfants vulnérables ou déplacés.",
+          en: "Psychosocial support, violence prevention, and care for vulnerable or displaced children."
+        }
+      },
+      {
+        num: "02",
+        img: "https://files.cdn-files-a.com/uploads/12197354/2000_6a2ffa510890a.jpg",
+        title: { fr: "Promotion des droits de la femme", en: "Women's Rights & Gender" },
+        desc: {
+          fr: "Lutte contre les violences basées sur le genre (VSBG), leadership féminin et défense de la dignité des femmes.",
+          en: "Combating gender-based violence (GBV), fostering women's leadership, and upholding women's dignity."
+        }
+      },
+      {
+        num: "03",
+        img: "https://files.cdn-files-a.com/uploads/12197354/2000_6a2ffc5bcb87a.jpg",
+        title: { fr: "Éducation & encadrement scolaire", en: "Education & Youth Mentoring" },
+        desc: {
+          fr: "Soutien aux écoles communautaires, éducation inclusive et rattrapage scolaire pour garantir l'avenir des jeunes.",
+          en: "Support for community schools, inclusive education, and remedial learning to secure youth futures."
+        }
+      },
+      {
+        num: "04",
+        img: "https://files.cdn-files-a.com/uploads/12197354/800_6a2fef4487c09.png",
+        title: { fr: "Santé communautaire & nutrition", en: "Community Health & Nutrition" },
+        desc: {
+          fr: "Appui aux centres médicaux, lutte contre la malnutrition infantile et sensibilisation aux maladies évitables.",
+          en: "Support for medical centers, combating child malnutrition, and preventable disease awareness."
+        }
+      },
+      {
+        num: "05",
+        img: "https://files.cdn-files-a.com/uploads/12197354/800_6a2fefd1c1ba7.png",
+        title: { fr: "Autonomisation économique", en: "Economic Empowerment" },
+        desc: {
+          fr: "Fermes avicoles, épargne solidaire et activités génératrices de revenus pour l'indépendance des ménages.",
+          en: "Poultry farms, community savings groups, and income-generating activities for household self-reliance."
+        }
+      },
+      {
+        num: "06",
+        img: "https://files.cdn-files-a.com/uploads/12197354/2000_6a2ed5e7ae02f.jpg",
+        title: { fr: "Environnement & sites écologiques", en: "Environment & Ecological Sites" },
+        desc: {
+          fr: "Reboisement, gestion durable des ressources naturelles et aménagement d'espaces écologiques communautaires.",
+          en: "Reforestation, sustainable natural resource management, and development of community ecological sites."
+        }
+      },
+      {
+        num: "07",
+        img: "https://files.cdn-files-a.com/uploads/12197354/2000_6a2ed69a679e4.jpg",
+        title: { fr: "Cohésion sociale & paix", en: "Social Cohesion & Peacebuilding" },
+        desc: {
+          fr: "Dialogue intercommunautaire, initiatives citoyennes et résolution pacifique des conflits au Nord‑Kivu.",
+          en: "Inter-community dialogue, civic initiatives, and peaceful conflict resolution across North Kivu."
+        }
+      }
+    ];
+
+    // ---------- 3. BILLETS DE BLOG PAR DÉFAUT (NOS RÉALISATIONS) ----------
+    const DEFAULT_POSTS = [
+      {
+        id: "post-edu-1",
+        category: "education",
+        date: "2026-10-18",
+        location: "Goma & Nyiragongo, Nord-Kivu",
+        cover: "https://files.cdn-files-a.com/uploads/12197354/800_6a2ff1e632ebe.jpg",
+        coverCaption: "Élèves et encadreurs réunis au sein d'une école communautaire appuyée par ADEBECO.",
+        authorName: "Équipe Éducation ADEBECO",
+        authorRole: "Département Éducation & Protection de l'Enfant",
+        title: {
+          fr: "Éducation & encadrement des enfants",
+          en: "Child Education & Youth Mentoring"
+        },
+        summary: {
+          fr: "Soutien aux écoles communautaires et centres d’encadrement pour favoriser l’apprentissage, la protection et l’épanouissement des enfants.",
+          en: "Support for community schools and mentoring centers to foster learning, protection, and child development."
+        },
+        blocks: [
+          {
+            type: "paragraph",
+            style: "normal",
+            align: "justify",
+            dropCap: true,
+            textFr: "Dans plusieurs quartiers périphériques de Goma et du territoire de Nyiragongo, l'accès à une éducation de qualité demeure un défi majeur pour les familles touchées par la précarité. ADEBECO accompagne des écoles communautaires et des centres d'encadrement afin d'offrir aux enfants un environnement sûr, stimulant et inclusif.",
+            textEn: "In several outlying neighborhoods of Goma and the Nyiragongo territory, access to quality education remains a major challenge for families affected by hardship. ADEBECO supports community schools and mentoring centers to provide children with a safe, stimulating, and inclusive environment."
+          },
+          {
+            type: "paragraph",
+            style: "subtitle",
+            align: "left",
+            textFr: "Un suivi pédagogique et psychosocial de proximité",
+            textEn: "Close Pedagogical and Psychosocial Follow-up"
+          },
+          {
+            type: "paragraph",
+            style: "normal",
+            align: "justify",
+            textFr: "Au-delà de la fourniture de matériel scolaire, nos éducateurs assurent un accompagnement personnalisé auprès des élèves en difficulté ainsi qu'un dialogue régulier avec les parents pour prévenir le décrochage scolaire.",
+            textEn: "Beyond providing school supplies, our educators ensure personalized support for struggling students as well as regular dialogue with parents to prevent school dropouts."
+          },
+          {
+            type: "paragraph",
+            style: "quote",
+            align: "left",
+            textFr: "« Chaque enfant encadré aujourd'hui est un acteur de paix et de développement pour le Nord‑Kivu de demain. »",
+            textEn: "“Every child mentored today is a builder of peace and development for tomorrow's North Kivu.”"
+          }
+        ]
+      },
+      {
+        id: "post-sante-2",
+        category: "sante",
+        date: "2026-11-04",
+        location: "Karisimbi & Rutshuru, Nord-Kivu",
+        cover: "https://files.cdn-files-a.com/uploads/12197354/800_6a2fef4487c09.png",
+        coverCaption: "Séance de prévention sanitaire et d'appui aux soins communautaires de proximité.",
+        authorName: "Madame Feza Mbaswa",
+        authorRole: "Coordination Générale • ADEBECO-ASBL",
+        title: {
+          fr: "Santé communautaire",
+          en: "Community Health"
+        },
+        summary: {
+          fr: "Appui aux centres médicaux et actions de prévention pour améliorer l’accès aux soins et promouvoir une communauté en bonne santé.",
+          en: "Support for medical centers and preventive campaigns to improve healthcare access and promote a healthy community."
+        },
+        blocks: [
+          {
+            type: "paragraph",
+            style: "normal",
+            align: "justify",
+            dropCap: true,
+            textFr: "La santé primaire et la prévention constituent des leviers essentiels pour réduire la vulnérabilité des ménages. ADEBECO collabore étroitement avec les structures sanitaires locales pour renforcer la prise en charge des mères et des enfants.",
+            textEn: "Primary healthcare and prevention are essential levers for reducing household vulnerability. ADEBECO works closely with local health facilities to strengthen care for mothers and children."
+          },
+          {
+            type: "paragraph",
+            style: "subtitle",
+            align: "left",
+            textFr: "Sensibilisation et hygiène préventive",
+            textEn: "Awareness and Preventive Hygiene"
+          },
+          {
+            type: "paragraph",
+            style: "list",
+            align: "left",
+            textFr: "Campagnes communautaires de prévention contre les maladies hydriques et épidémiques.\nSuivi nutritionnel des jeunes enfants et accompagnement des mères allaitantes.\nOrientation médicale et appui en intrants essentiels aux centres de santé partenaires.",
+            textEn: "Community awareness campaigns against waterborne and epidemic diseases.\nNutritional monitoring of young children and support for breastfeeding mothers.\nMedical referrals and essential supply support for partner health centers."
+          }
+        ]
+      },
+      {
+        id: "post-auto-3",
+        category: "autonomisation",
+        date: "2026-11-19",
+        location: "Masisi & Grand Walikale, Nord-Kivu",
+        cover: "https://files.cdn-files-a.com/uploads/12197354/800_6a2fefd1c1ba7.png",
+        coverCaption: "Initiative avicole et renforcement des capacités économiques des femmes membres.",
+        authorName: "Fortune Bauma",
+        authorRole: "Chargé de Projets & Partenariats • ADEBECO-ASBL",
+        title: {
+          fr: "Autonomisation & développement durable",
+          en: "Empowerment & Sustainable Development"
+        },
+        summary: {
+          fr: "Initiatives locales pour renforcer l’autonomie, notamment via projets écologiques et activités génératrices de revenus comme les fermes avicoles.",
+          en: "Local initiatives to strengthen self-reliance, notably through ecological projects and income-generating activities such as poultry farms."
+        },
+        blocks: [
+          {
+            type: "paragraph",
+            style: "normal",
+            align: "justify",
+            dropCap: true,
+            textFr: "Pour garantir un impact durable au-delà de l'aide d'urgence, ADEBECO accompagne les groupements de femmes et de jeunes dans la mise en place d'activités génératrices de revenus résilientes, telles que l'aviculture communautaire et l'agriculture écologique.",
+            textEn: "To ensure lasting impact beyond emergency assistance, ADEBECO supports women's and youth groups in setting up resilient income-generating activities, such as community poultry farming and ecological agriculture."
+          },
+          {
+            type: "paragraph",
+            style: "quote",
+            align: "left",
+            textFr: "« L'autonomie économique des femmes est le socle le plus solide pour la scolarisation et la santé de toute la famille. »",
+            textEn: "“Women's economic empowerment is the strongest foundation for the education and health of the entire family.”"
+          }
+        ]
+      }
+    ];
+
+    // ---------- 4. TÉMOIGNAGES ----------
+    const TESTIMONIALS = [
+      {
+        name: "Maman Aline M",
+        img: "https://files.cdn-files-a.com/uploads/12197354/2000_6a2ffa510890a.jpg",
+        role: {
+          fr: "Mère de famille, bénéficiaire d’un programme d’autonomisation",
+          en: "Mother and beneficiary of an economic empowerment program"
+        },
+        quote: {
+          fr: "Grâce à l’accompagnement d’ADEBECO, j’ai pu rejoindre une activité génératrice de revenus et mieux subvenir aux besoins de mes enfants. Je me sens écoutée et soutenue.",
+          en: "Thanks to ADEBECO's support, I was able to join an income-generating activity and better provide for my children's needs. I feel heard and supported."
+        }
+      },
+      {
+        name: "BYAMUNGU NKOLE Nicodem",
+        img: "https://files.cdn-files-a.com/uploads/12197354/2000_6a2ffc5bcb87a.jpg",
+        role: {
+          fr: "Parent d’élève dans une école communautaire",
+          en: "Parent of a student in a community school"
+        },
+        quote: {
+          fr: "Le centre d’encadrement a aidé mon fils à reprendre confiance et à retourner à l’école. Les éducateurs suivent vraiment les enfants avec sérieux.",
+          en: "The mentoring center helped my son regain confidence and return to school. The educators truly follow up with the children with dedication."
+        }
+      },
+      {
+        name: "Aline K.",
+        img: "https://files.cdn-files-a.com/admin/system_photos_stock/2000_system_photo_695354f896146.png",
+        role: {
+          fr: "Jeune femme, participante à une action de santé communautaire",
+          en: "Young woman, participant in a community health initiative"
+        },
+        quote: {
+          fr: "Lors des sensibilisations sanitaires, j’ai appris des gestes simples qui protègent ma famille. Les services de proximité ont fait une vraie différence dans notre quartier.",
+          en: "During health awareness sessions, I learned simple practices that protect my family. Local outreach services have made a real difference in our neighborhood."
+        }
+      }
+    ];
+
+    // ---------- 5. ÉTAT DE L'APPLICATION & PERSISTANCE ----------
+    const STORAGE_POSTS_KEY = "adebeco_blog_posts_v2";
+    const STORAGE_EMPLOYEES_KEY = "adebeco_employees_v1";
+    const STORAGE_SESSION_KEY = "adebeco_admin_session_v1";
+    const STORAGE_SOCIALS_KEY = "adebeco_socials_v1";
+
+    const DEFAULT_SOCIALS = {
+      instagram: "https://www.instagram.com/",
+      tiktok: "https://www.tiktok.com/",
+      facebook: "https://www.facebook.com/",
+      x: "https://x.com/"
+    };
+
+    let currentLang = "fr";
+    let currentCategoryFilter = "all";
+    let currentTestimonialIndex = 0;
+    let editorBlocks = [];
+
+    function getSocials() { return { ...DEFAULT_SOCIALS, ...(window.DB_SOCIALS || {}) }; }
+
+    function saveSocials(socialsObj) {
+      localStorage.setItem(STORAGE_SOCIALS_KEY, JSON.stringify(socialsObj));
+    }
+
+    function getPosts() { return window.DB_POSTS || JSON.parse(JSON.stringify(DEFAULT_POSTS)); }
+
+    function savePosts(postsList) {
+      try {
+        localStorage.setItem(STORAGE_POSTS_KEY, JSON.stringify(postsList));
+      } catch (e) {}
+    }
+
+    function getEmployees() {
+      try {
+        const saved = localStorage.getItem(STORAGE_EMPLOYEES_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed)) {
+            return parsed;
+          }
+        }
+      } catch (e) {}
+      return [];
+    }
+
+    function renderSocialLinks() {
+      const s = getSocials();
+      const networks = [
+        { key: "instagram", label: "Instagram", url: s.instagram, badge: "IG" },
+        { key: "tiktok", label: "TikTok", url: s.tiktok, badge: "TT" },
+        { key: "facebook", label: "Facebook", url: s.facebook, badge: "FB" },
+        { key: "x", label: "X", url: s.x, badge: "X" }
+      ];
+
+      const contactContainer = document.getElementById("contactSocialLinks");
+      if (contactContainer) {
+        contactContainer.innerHTML = networks.map(net => {
+          const href = net.url && net.url.trim() ? net.url.trim() : "#contact";
+          return `
+            <a
+              href="${href}"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-brand-blue text-slate-700 hover:text-white text-xs font-bold border border-slate-200 transition-all"
+              title="${net.label}"
+            >
+              <span class="w-5 h-5 rounded-md bg-brand-blue/15 text-brand-blue flex items-center justify-center text-[10px] font-extrabold">${net.badge}</span>
+              <span>${net.label}</span>
+            </a>
+          `;
+        }).join("");
+      }
+
+      const footerContainer = document.getElementById("footerSocialLinks");
+      if (footerContainer) {
+        footerContainer.innerHTML = networks.map(net => {
+          const href = net.url && net.url.trim() ? net.url.trim() : "#contact";
+          return `
+            <a
+              href="${href}"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="${net.label}"
+              title="${net.label}"
+              class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-brand-blue text-slate-200 hover:text-white text-[11px] font-bold transition-colors"
+            >
+              ${net.badge}
+            </a>
+          `;
+        }).join("");
+      }
+    }
+
+    function saveEmployees(list) {
+      localStorage.setItem(STORAGE_EMPLOYEES_KEY, JSON.stringify(list));
+    }
+
+    function getSession() {
+      try {
+        const saved = localStorage.getItem(STORAGE_SESSION_KEY);
+        return saved ? JSON.parse(saved) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function setSession(sessionObj) {
+      if (sessionObj) {
+        localStorage.setItem(STORAGE_SESSION_KEY, JSON.stringify(sessionObj));
+      } else {
+        localStorage.removeItem(STORAGE_SESSION_KEY);
+      }
+    }
+
+    // ---------- 6. GESTION DE LA LANGUE FR / EN ----------
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+
+      const btnFr = document.getElementById("btnLangFr");
+      const btnEn = document.getElementById("btnLangEn");
+      if (lang === "fr") {
+        btnFr.className = "px-3 py-1 rounded-full text-xs font-bold transition-all bg-brand-blue text-white shadow-sm";
+        btnEn.className = "px-3 py-1 rounded-full text-xs font-bold transition-all text-slate-600 hover:text-brand-dark";
+      } else {
+        btnEn.className = "px-3 py-1 rounded-full text-xs font-bold transition-all bg-brand-blue text-white shadow-sm";
+        btnFr.className = "px-3 py-1 rounded-full text-xs font-bold transition-all text-slate-600 hover:text-brand-dark";
+      }
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (I18N[lang] && I18N[lang][key]) {
+          el.textContent = I18N[lang][key];
+        }
+      });
+
+      renderAxes();
+      renderCategoryFilters();
+      renderBlogGrid();
+      renderTestimonial();
+    }
+
+    // ---------- 7. RENDU DES 7 AXES D'ACTION ----------
+    function renderAxes() {
+      const grid = document.getElementById("axesGrid");
+      if (!grid) return;
+
+      grid.innerHTML = ACTION_AXES.map(axis => `
+        <article class="group bg-slate-50 hover:bg-white rounded-2xl overflow-hidden border border-slate-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+          <div class="relative h-48 overflow-hidden bg-slate-200">
+            <img
+              src="${(window.DB_AXES || {})[axis.num] || axis.img}"
+              onerror="this.onerror=null;this.src='https://placehold.co/600x400/2d6da9/ffffff?text=Axe+${axis.num}';"
+              alt="${axis.title[currentLang]}"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-brand-dark/85 text-white font-condensed font-bold text-xs tracking-wider">
+              AXE ${axis.num}
+            </span>
+          </div>
+          <div class="p-5 flex-1 flex flex-col">
+            <h3 class="text-lg font-bold text-brand-dark group-hover:text-brand-blue transition-colors mb-2">
+              ${axis.title[currentLang]}
+            </h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              ${axis.desc[currentLang]}
+            </p>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    // ---------- 8. RENDU DES FILTRES & BILLETS DE BLOG ----------
+    function getCategoryLabel(cat) {
+      const map = {
+        education: { fr: "Éducation", en: "Education" },
+        sante: { fr: "Santé", en: "Health" },
+        autonomisation: { fr: "Autonomisation", en: "Empowerment" },
+        protection: { fr: "Protection", en: "Protection" }
+      };
+      return (map[cat] && map[cat][currentLang]) || cat;
+    }
+
+    function renderCategoryFilters() {
+      const container = document.getElementById("categoryFilters");
+      if (!container) return;
+
+      const filters = [
+        { id: "all", label: I18N[currentLang].filter_all },
+        { id: "education", label: I18N[currentLang].filter_education },
+        { id: "sante", label: I18N[currentLang].filter_sante },
+        { id: "autonomisation", label: I18N[currentLang].filter_autonomisation },
+        { id: "protection", label: I18N[currentLang].filter_protection }
+      ];
+
+      container.innerHTML = filters.map(f => {
+        const active = currentCategoryFilter === f.id;
+        return `
+          <button
+            type="button"
+            onclick="setCategoryFilter('${f.id}')"
+            class="px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-all ${
+              active
+                ? "bg-brand-blue text-white shadow-sm"
+                : "bg-white text-slate-700 border border-slate-200 hover:border-brand-blue hover:text-brand-blue"
+            }"
+          >
+            ${f.label}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function setCategoryFilter(catId) {
+      currentCategoryFilter = catId;
+      renderCategoryFilters();
+      renderBlogGrid();
+    }
+
+    function renderBlogGrid() {
+      const grid = document.getElementById("blogGrid");
+      if (!grid) return;
+
+      const allPosts = getPosts();
+      const filtered = currentCategoryFilter === "all"
+        ? allPosts
+        : allPosts.filter(p => p.category === currentCategoryFilter);
+
+      grid.innerHTML = filtered.map(post => {
+        const title = (post.title && (post.title[currentLang] || post.title.fr)) || "";
+        const summary = (post.summary && (post.summary[currentLang] || post.summary.fr)) || "";
+        return `
+          <article class="bg-white rounded-2xl overflow-hidden border border-slate-200/90 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
+            <div class="relative h-56 overflow-hidden bg-slate-200 cursor-pointer" onclick="openReaderModal('${post.id}')">
+              <img
+                src="${post.cover}"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x500/2d6da9/ffffff?text=ADEBECO-ASBL';"
+                alt="${title}"
+                class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+              />
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-brand-blue text-white text-xs font-bold shadow">
+                ${getCategoryLabel(post.category)}
+              </span>
+            </div>
+
+            <div class="p-6 flex-1 flex flex-col">
+              <div class="flex items-center justify-between text-xs text-slate-500 mb-2">
+                <span>📍 ${post.location || "Goma, Nord-Kivu"}</span>
+                <span>${post.date || ""}</span>
+              </div>
+
+              <h3 onclick="openReaderModal('${post.id}')" class="text-xl font-bold text-brand-dark hover:text-brand-blue cursor-pointer transition-colors mb-3">
+                ${title}
+              </h3>
+
+              <p class="text-sm text-slate-600 leading-relaxed flex-1 mb-5">
+                ${summary}
+              </p>
+
+              <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+                <span class="text-xs font-semibold text-slate-500 truncate max-w-[55%]">
+                  ✍️ ${post.authorName || "ADEBECO-ASBL"}
+                </span>
+                <button
+                  type="button"
+                  onclick="openReaderModal('${post.id}')"
+                  class="text-xs sm:text-sm font-bold text-brand-blue hover:text-brand-accent transition-colors"
+                >
+                  ${I18N[currentLang].read_more}
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    // ---------- 9. LECTEUR COMPLET D'ARTICLE ----------
+    function formatVideoEmbedUrl(url) {
+      if (!url) return null;
+      const ytMatch = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([a-zA-Z0-9_-]{11})/);
+      if (ytMatch) {
+        return { type: "iframe", src: `https://www.youtube.com/embed/${ytMatch[1]}` };
+      }
+      return { type: "video", src: url };
+    }
+
+    function openReaderModal(postId) {
+      const post = getPosts().find(p => p.id === postId);
+      if (!post) return;
+
+      const title = (post.title && (post.title[currentLang] || post.title.fr)) || "";
+      document.getElementById("readerCategory").textContent = getCategoryLabel(post.category);
+      document.getElementById("readerDate").textContent = post.date || "";
+      document.getElementById("readerLocation").textContent = `📍 ${post.location || "Nord-Kivu, RDC"}`;
+      document.getElementById("readerTitle").textContent = title;
+
+      // Signature d'en-tête
+      const authorName = post.authorName || "Équipe ADEBECO-ASBL";
+      const authorRole = post.authorRole || "Rédaction & Programmes • Goma";
+      document.getElementById("readerTopSignature").innerHTML = `
+        <div class="w-9 h-9 rounded-full bg-brand-blue text-white flex items-center justify-center font-bold text-sm shrink-0">
+          ${authorName.charAt(0).toUpperCase()}
+        </div>
+        <div>
+          <div class="font-bold text-brand-dark">${currentLang === "fr" ? "Par" : "By"} ${authorName}</div>
+          <div class="text-xs text-slate-500">${authorRole}</div>
+        </div>
+      `;
+
+      // Image de couverture + légende
+      const coverImg = document.getElementById("readerCoverImg");
+      coverImg.src = post.cover;
+      coverImg.alt = title;
+      const coverCaption = document.getElementById("readerCoverCaption");
+      if (post.coverCaption) {
+        coverCaption.textContent = post.coverCaption;
+        coverCaption.classList.remove("hidden");
+      } else {
+        coverCaption.classList.add("hidden");
+      }
+
+      // Corps riche de l'article
+      const bodyEl = document.getElementById("readerBody");
+      const blocks = Array.isArray(post.blocks) ? post.blocks : [];
+
+      bodyEl.innerHTML = blocks.map(block => {
+        if (block.type === "paragraph") {
+          const rawText = currentLang === "en" && block.textEn ? block.textEn : (block.textFr || block.textEn || "");
+          const alignClass = block.align === "center" ? "text-center" : (block.align === "left" ? "text-left" : "text-justify");
+
+          if (block.style === "subtitle") {
+            return `<h4 class="${alignClass}">${rawText}</h4>`;
+          }
+          if (block.style === "quote") {
+            return `<blockquote class="${alignClass}">${rawText}</blockquote>`;
+          }
+          if (block.style === "list") {
+            const items = rawText.split("\n").filter(line => line.trim() !== "");
+            return `<ul>${items.map(item => `<li>${item}</li>`).join("")}</ul>`;
+          }
+          const dropCapClass = block.dropCap ? "drop-cap" : "";
+          return `<p class="${alignClass} ${dropCapClass}">${rawText}</p>`;
+        }
+
+        if (block.type === "image") {
+          const layoutClass = block.layout === "centered" ? "max-w-xl mx-auto" : "w-full";
+          return `
+            <figure class="${layoutClass}">
+              <img
+                src="${block.url}"
+                onerror="this.onerror=null;this.src='https://placehold.co/800x450/2d6da9/ffffff?text=Photo+ADEBECO';"
+                alt="${block.caption || ""}"
+                class="w-full rounded-xl shadow-md object-cover max-h-[420px]"
+              />
+              ${block.caption ? `<figcaption>${block.caption}</figcaption>` : ""}
+            </figure>
+          `;
+        }
+
+        if (block.type === "video") {
+          const media = formatVideoEmbedUrl(block.url);
+          if (!media) return "";
+          const playerHtml = media.type === "iframe"
+            ? `<div class="aspect-video w-full rounded-xl overflow-hidden shadow-md bg-black"><iframe src="${media.src}" class="w-full h-full border-0" allowfullscreen></iframe></div>`
+            : `<video src="${media.src}" controls class="w-full rounded-xl shadow-md max-h-[420px] bg-black"></video>`;
+          return `
+            <figure class="my-6">
+              ${playerHtml}
+              ${block.caption ? `<figcaption>${block.caption}</figcaption>` : ""}
+            </figure>
+          `;
+        }
+        return "";
+      }).join("");
+
+      // Signature de fin d'article
+      document.getElementById("readerBottomSignature").innerHTML = `
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-brand-blue mb-1">
+            ${currentLang === "fr" ? "Signature de l'auteur" : "Author Signature"}
+          </p>
+          <p class="font-bold text-brand-dark text-base">${authorName}</p>
+          <p class="text-xs text-slate-600">${authorRole}</p>
+        </div>
+        <div class="text-xs text-slate-500">
+          ADEBECO-ASBL • ${post.date || ""}
+        </div>
+      `;
+
+      document.getElementById("readerModal").classList.remove("hidden");
+    }
+
+    function closeReaderModal() {
+      document.getElementById("readerModal").classList.add("hidden");
+    }
+
+    // ---------- 10. CARROUSEL DES TÉMOIGNAGES ----------
+    function renderTestimonial() {
+      const slide = document.getElementById("testimonialSlide");
+      const dots = document.getElementById("testimonialDots");
+      if (!slide || !dots) return;
+
+      const t = TESTIMONIALS[currentTestimonialIndex];
+      slide.innerHTML = `
+        <div class="md:col-span-5 h-64 md:h-auto bg-slate-200">
+          <img
+            src="${t.img}"
+            onerror="this.onerror=null;this.src='https://placehold.co/600x600/2d6da9/ffffff?text=${encodeURIComponent(t.name)}';"
+            alt="${t.name}"
+            class="w-full h-full object-cover"
+          />
+        </div>
+        <div class="md:col-span-7 p-8 sm:p-12 flex flex-col justify-center">
+          <div class="flex items-center gap-1 text-amber-400 text-lg mb-4">★★★★★</div>
+          <blockquote class="text-lg sm:text-xl text-slate-800 italic leading-relaxed mb-6">
+            « ${t.quote[currentLang]} »
+          </blockquote>
+          <div class="w-12 h-1 bg-brand-blue rounded-full mb-3"></div>
+          <div class="font-bold text-lg text-brand-dark">${t.name}</div>
+          <div class="text-sm text-brand-blue font-medium">${t.role[currentLang]}</div>
+        </div>
+      `;
+
+      dots.innerHTML = TESTIMONIALS.map((_, idx) => `
+        <button
+          type="button"
+          onclick="goToTestimonial(${idx})"
+          class="h-2.5 rounded-full transition-all ${idx === currentTestimonialIndex ? "w-8 bg-brand-blue" : "w-2.5 bg-slate-300"}"
+          aria-label="Témoignage ${idx + 1}"
+        ></button>
+      `).join("");
+    }
+
+    function nextTestimonial() {
+      currentTestimonialIndex = (currentTestimonialIndex + 1) % TESTIMONIALS.length;
+      renderTestimonial();
+    }
+
+    function prevTestimonial() {
+      currentTestimonialIndex = (currentTestimonialIndex - 1 + TESTIMONIALS.length) % TESTIMONIALS.length;
+      renderTestimonial();
+    }
+
+    function goToTestimonial(idx) {
+      currentTestimonialIndex = idx;
+      renderTestimonial();
+    }
+
+    // ---------- 11. GESTION DISCRÈTE DE L'ESPACE ADMIN & RÉDACTION ----------
+    // ---------- 15. PROJET EN COURS, FORMULAIRE DE CONTACT & MENU MOBILE ----------
+    function prefillProjectInquiry() {
+      const msgEl = document.getElementById("contactMessage");
+      if (msgEl && !msgEl.value.trim()) {
+        msgEl.value = currentLang === "fr"
+          ? "Bonjour l'équipe ADEBECO-ASBL, nous souhaitons en savoir plus sur le projet de construction d'orphelinat et les modalités d'appui."
+          : "Hello ADEBECO-ASBL team, we would like more information about the orphanage construction project and how we can support it.";
+      }
+    }
+
+    document.getElementById("contactForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const g = (i) => document.getElementById(i).value.trim();
+      const fr = currentLang === "fr", fb = document.getElementById("contactFeedback");
+      const { error } = window.SB ? await window.SB.from("messages").insert({ name: g("contactName"), phone: g("contactPhone"), email: g("contactEmail"), message: g("contactMessage") }) : { error: true };
+      fb.textContent = error ? (fr ? "Envoi impossible pour le moment. Écrivez-nous à adebecordc@gmail.com." : "Could not send right now. Please email adebecordc@gmail.com.")
+        : (fr ? `Merci ${g("contactName")} ! Votre message a bien été reçu par l'équipe d'ADEBECO-ASBL.` : `Thank you ${g("contactName")}! Your message has been received.`);
+      fb.classList.remove("hidden");
+      if (!error) e.target.reset();
+    });
+    async function loadRemote() {
+      try {
+        const sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY); window.SB = sb;
+        const [p, st] = await Promise.all([sb.from("posts").select("data").eq("published", true).order("created_at", { ascending: false }), sb.from("settings").select("*")]);
+        if (p.data && p.data.length) window.DB_POSTS = p.data.map(r => r.data);
+        (st.data || []).forEach(r => { if (r.key === "axes") window.DB_AXES = r.value; if (r.key === "socials") window.DB_SOCIALS = r.value; });
+        setLanguage(currentLang); renderSocialLinks();
+      } catch (err) {}
+    }
+
+    document.getElementById("mobileMenuBtn").addEventListener("click", () => {
+      document.getElementById("mobileMenu").classList.toggle("hidden");
+    });
+
+    document.querySelectorAll(".mobile-nav-link").forEach(link => {
+      link.addEventListener("click", () => {
+        document.getElementById("mobileMenu").classList.add("hidden");
+      });
+    });
+
+    // ---------- 16. INITIALISATION AU CHARGEMENT ----------
+    window.addEventListener("DOMContentLoaded", () => {
+      setLanguage("fr");
+      renderSocialLinks();
+      loadRemote();
+    });
+  </script>
+</body>
+</html>
