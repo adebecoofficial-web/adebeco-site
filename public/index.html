@@ -116,7 +116,7 @@
         <!-- Logo & Nom -->
         <a href="#accueil" class="flex items-center gap-3 group">
           <img
-            src="https://files.cdn-files-a.com/uploads/12197354/400_filter_nobg_6a2ec8881d95d.png"
+            src="images/logo.png"
             onerror="this.onerror=null;this.src='https://placehold.co/80x80/2d6da9/ffffff?text=ADEBECO';"
             alt="Logo ADEBECO-ASBL"
             class="h-12 w-12 object-contain rounded-lg transition-transform group-hover:scale-105"
@@ -169,7 +169,7 @@
   <!-- ==================== 1. SECTION HERO ==================== -->
   <section id="accueil" class="relative min-h-[88vh] flex items-center justify-center pt-20 overflow-hidden">
     <img
-      src="https://files.cdn-files-a.com/uploads/12197354/2000_6a2ec81dd873c.jpg"
+      src="images/logo2.jpg"
       onerror="this.onerror=null;this.src='https://placehold.co/1600x900/0e1a25/ffffff?text=ADEBECO-ASBL+Goma+Nord-Kivu';"
       alt="Action communautaire ADEBECO au Nord-Kivu"
       class="absolute inset-0 w-full h-full object-cover object-center"
@@ -206,7 +206,7 @@
         <div class="lg:col-span-5">
           <div class="relative rounded-2xl overflow-hidden shadow-xl border border-slate-200 bg-white">
             <img
-              src="https://files.cdn-files-a.com/uploads/12197354/2000_6a2ed5e7ae02f.jpg"
+              src="images/about.jpg"
               onerror="this.onerror=null;this.src='https://placehold.co/800x900/2d6da9/ffffff?text=A+Propos+ADEBECO';"
               alt="À propos de l'ADEBECO"
               class="w-full h-[380px] sm:h-[460px] object-cover"
@@ -247,6 +247,22 @@
       </div>
     </div>
   </section>
+  <section id="fondatrice" class="py-20 sm:py-24 bg-white">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row items-center gap-10 md:gap-14">
+      <img src="images/fondatrice.jpeg"
+           alt="Madame Feza Katcha Mbaswa, fondatrice de l'ADEBECO"
+           class="w-56 h-56 sm:w-72 sm:h-72 shrink-0 rounded-3xl object-cover object-top shadow-xl ring-4 ring-brand-slate"
+           loading="lazy" />
+      <div class="text-center md:text-left">
+        <span class="text-sm font-bold uppercase tracking-wider text-brand-blue">Notre fondatrice</span>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-brand-dark mt-2">Madame Feza Katcha Mbaswa</h2>
+        <p class="text-lg sm:text-xl text-slate-600 mt-3">Fondatrice de l'ADEBECO</p>
+        <div class="h-1 w-16 bg-brand-blue rounded-full mt-5 mx-auto md:mx-0"></div>
+      </div>
+    </div>
+  </div>
+</section>
 
   <!-- ==================== 3. SECTION NOS 7 AXES D'ACTION ==================== -->
   <section id="axes" class="py-20 sm:py-24 bg-white border-t border-slate-100">
@@ -309,16 +325,43 @@
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-slate-50 rounded-2xl p-6 sm:p-10 border border-slate-200/80 shadow-sm">
-        <!-- Visuel du projet -->
+        <!-- Vidéo du projet -->
         <div class="lg:col-span-6">
-          <div class="relative rounded-2xl overflow-hidden shadow-md border border-slate-200 bg-white">
-            <img
-              src="https://files.cdn-files-a.com/uploads/12197354/800_6a2ff1e632ebe.jpg"
-              onerror="this.onerror=null;this.src='https://placehold.co/900x600/2d6da9/ffffff?text=Projet+Orphelinat+ADEBECO';"
-              alt="Construction d'un orphelinat ADEBECO-ASBL"
-              class="w-full h-72 sm:h-96 object-cover"
-            />
-            <span data-i18n="ongoing_badge" class="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-brand-dark/85 text-white text-xs font-bold tracking-wide">
+          <div class="relative rounded-2xl overflow-hidden shadow-md border border-slate-200 bg-brand-dark">
+            <video
+              id="ongoingProjectVideo"
+              controls
+              preload="metadata"
+              poster="images/VID-20261129-WA0058_001.mp4"
+              class="w-full h-72 sm:h-96 object-cover bg-black"
+            >
+              <!-- Remplace l'URL ci-dessous par le lien direct de ta vidéo (.mp4 / .webm) -->
+              <source src="https://example.com/videos/projet-orphelinat-adebeco.mp4" type="video/mp4" />
+              Votre navigateur ne supporte pas la lecture de vidéos HTML5.
+            </video>
+            <video
+              id="ongoingProjectVideo"
+              controls
+              preload="metadata"
+              poster="images/VID-20261129-WA0058_002.mp4"
+              class="w-full h-72 sm:h-96 object-cover bg-black"
+            >
+              <!-- Remplace l'URL ci-dessous par le lien direct de ta vidéo (.mp4 / .webm) -->
+              <source src="https://example.com/videos/projet-orphelinat-adebeco.mp4" type="video/mp4" />
+              Votre navigateur ne supporte pas la lecture de vidéos HTML5.
+            </video>
+            <video
+              id="ongoingProjectVideo"
+              controls
+              preload="metadata"
+              poster="images/VID-20261129-WA0058_003.mp4"
+              class="w-full h-72 sm:h-96 object-cover bg-black"
+            >
+              <!-- Remplace l'URL ci-dessous par le lien direct de ta vidéo (.mp4 / .webm) -->
+              <source src="https://example.com/videos/projet-orphelinat-adebeco.mp4" type="video/mp4" />
+              Votre navigateur ne supporte pas la lecture de vidéos HTML5.
+            </video>
+            <span data-i18n="ongoing_badge" class="pointer-events-none absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-brand-dark/85 text-white text-xs font-bold tracking-wide">
               En chantier • Nord‑Kivu, RDC
             </span>
           </div>
@@ -327,7 +370,7 @@
           </p>
         </div>
 
-        <!-- Détails & Avancement -->
+        <!-- Détails & Bouton de soutien -->
         <div class="lg:col-span-6 space-y-6">
           <div>
             <h3 data-i18n="ongoing_heading" class="text-2xl sm:text-3xl font-bold text-brand-dark mb-3">
@@ -335,20 +378,6 @@
             </h3>
             <p data-i18n="ongoing_desc" class="text-sm sm:text-base text-slate-700 leading-relaxed">
               Face aux besoins croissants d'accueil et de protection des enfants séparés ou orphelins dans la région, ADEBECO-ASBL mène actuellement un projet de construction d'orphelinat structuré autour de dortoirs sécurisés, d'espaces d'étude, d'une infirmerie de proximité et d'aires de loisirs éducatifs.
-            </p>
-          </div>
-
-          <!-- Barre de progression du chantier -->
-          <div class="p-4 rounded-xl bg-white border border-slate-200/90 space-y-2">
-            <div class="flex items-center justify-between text-xs sm:text-sm font-bold">
-              <span data-i18n="ongoing_progress_label" class="text-brand-dark">État d'avancement du projet</span>
-              <span class="text-brand-blue">45%</span>
-            </div>
-            <div class="w-full h-3 rounded-full bg-slate-200 overflow-hidden">
-              <div class="h-full bg-brand-blue rounded-full" style="width: 45%;"></div>
-            </div>
-            <p data-i18n="ongoing_progress_note" class="text-xs text-slate-500">
-              Préparation du site, sécurisation foncière et mobilisation des partenaires techniques & financiers.
             </p>
           </div>
 
@@ -368,8 +397,13 @@
             </li>
           </ul>
 
-          <div class="pt-2 flex flex-wrap items-center gap-3">
-            <a href="#contact" onclick="prefillProjectInquiry()" data-i18n="ongoing_cta" class="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-brand-blue hover:bg-brand-accent text-white text-sm font-bold shadow-md transition-all">
+          <div class="pt-2">
+            <a
+              href="#contact"
+              onclick="prefillProjectInquiry()"
+              data-i18n="ongoing_cta"
+              class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-brand-blue hover:bg-brand-accent text-white text-sm font-bold shadow-md transition-all"
+            >
               Soutenir ce projet →
             </a>
           </div>
@@ -381,7 +415,7 @@
   <!-- ==================== 5. BANNIÈRE COHÉSION SOCIALE ==================== -->
   <section class="relative py-24 sm:py-32 overflow-hidden">
     <img
-      src="https://files.cdn-files-a.com/uploads/12197354/2000_6a2ed69a679e4.jpg"
+      src="images/cohes.jpg"
       onerror="this.onerror=null;this.src='https://placehold.co/1600x700/2d6da9/ffffff?text=Cohesion+Sociale+ADEBECO';"
       alt="Cohésion sociale au Nord-Kivu"
       class="absolute inset-0 w-full h-full object-cover object-center"
@@ -766,7 +800,7 @@
     const ACTION_AXES = [
       {
         num: "01",
-        img: "https://files.cdn-files-a.com/uploads/12197354/800_6a2ff1e632ebe.jpg",
+        img: "images/orphelinat.jpeg",
         title: { fr: "Protection de l'enfant", en: "Child Protection" },
         desc: {
           fr: "Accompagnement psychosocial, prévention des violences et prise en charge des enfants vulnérables ou déplacés.",
@@ -775,7 +809,7 @@
       },
       {
         num: "02",
-        img: "https://files.cdn-files-a.com/uploads/12197354/2000_6a2ffa510890a.jpg",
+        img: "images/vbsg_1.jpeg",
         title: { fr: "Promotion des droits de la femme", en: "Women's Rights & Gender" },
         desc: {
           fr: "Lutte contre les violences basées sur le genre (VSBG), leadership féminin et défense de la dignité des femmes.",
@@ -784,7 +818,7 @@
       },
       {
         num: "03",
-        img: "https://files.cdn-files-a.com/uploads/12197354/2000_6a2ffc5bcb87a.jpg",
+        img: "images/atelier.jpeg",
         title: { fr: "Éducation & encadrement scolaire", en: "Education & Youth Mentoring" },
         desc: {
           fr: "Soutien aux écoles communautaires, éducation inclusive et rattrapage scolaire pour garantir l'avenir des jeunes.",
@@ -793,7 +827,7 @@
       },
       {
         num: "04",
-        img: "https://files.cdn-files-a.com/uploads/12197354/800_6a2fef4487c09.png",
+        img: "images/Enfants_nourris.jpeg",
         title: { fr: "Santé communautaire & nutrition", en: "Community Health & Nutrition" },
         desc: {
           fr: "Appui aux centres médicaux, lutte contre la malnutrition infantile et sensibilisation aux maladies évitables.",
@@ -802,7 +836,7 @@
       },
       {
         num: "05",
-        img: "https://files.cdn-files-a.com/uploads/12197354/800_6a2fefd1c1ba7.png",
+        img: "images/agri.jpeg",
         title: { fr: "Autonomisation économique", en: "Economic Empowerment" },
         desc: {
           fr: "Fermes avicoles, épargne solidaire et activités génératrices de revenus pour l'indépendance des ménages.",
@@ -811,7 +845,7 @@
       },
       {
         num: "06",
-        img: "https://files.cdn-files-a.com/uploads/12197354/2000_6a2ed5e7ae02f.jpg",
+        img: "images/latrines_eau.jpeg",
         title: { fr: "Environnement & sites écologiques", en: "Environment & Ecological Sites" },
         desc: {
           fr: "Reboisement, gestion durable des ressources naturelles et aménagement d'espaces écologiques communautaires.",
@@ -820,7 +854,7 @@
       },
       {
         num: "07",
-        img: "https://files.cdn-files-a.com/uploads/12197354/2000_6a2ed69a679e4.jpg",
+        img: "images/visite.jpeg",
         title: { fr: "Cohésion sociale & paix", en: "Social Cohesion & Peacebuilding" },
         desc: {
           fr: "Dialogue intercommunautaire, initiatives citoyennes et résolution pacifique des conflits au Nord‑Kivu.",
@@ -836,10 +870,10 @@
         category: "education",
         date: "2026-10-18",
         location: "Goma & Nyiragongo, Nord-Kivu",
-        cover: "https://files.cdn-files-a.com/uploads/12197354/800_6a2ff1e632ebe.jpg",
+        cover: "images/educ.jpg",
         coverCaption: "Élèves et encadreurs réunis au sein d'une école communautaire appuyée par ADEBECO.",
-        authorName: "Équipe Éducation ADEBECO",
-        authorRole: "Département Éducation & Protection de l'Enfant",
+        authorName: "",
+        authorRole: "",
         title: {
           fr: "Éducation & encadrement des enfants",
           en: "Child Education & Youth Mentoring"
@@ -885,10 +919,10 @@
         category: "sante",
         date: "2026-11-04",
         location: "Karisimbi & Rutshuru, Nord-Kivu",
-        cover: "https://files.cdn-files-a.com/uploads/12197354/800_6a2fef4487c09.png",
+        cover: "images/equipe_kanzana.jpeg",
         coverCaption: "Séance de prévention sanitaire et d'appui aux soins communautaires de proximité.",
-        authorName: "Madame Feza Mbaswa",
-        authorRole: "Coordination Générale • ADEBECO-ASBL",
+        authorName: "",
+        authorRole: "",
         title: {
           fr: "Santé communautaire",
           en: "Community Health"
@@ -927,10 +961,10 @@
         category: "autonomisation",
         date: "2026-11-19",
         location: "Masisi & Grand Walikale, Nord-Kivu",
-        cover: "https://files.cdn-files-a.com/uploads/12197354/800_6a2fefd1c1ba7.png",
+        cover: "images/agriculture.jpeg",
         coverCaption: "Initiative avicole et renforcement des capacités économiques des femmes membres.",
-        authorName: "Fortune Bauma",
-        authorRole: "Chargé de Projets & Partenariats • ADEBECO-ASBL",
+        authorName: "",
+        authorRole: "",
         title: {
           fr: "Autonomisation & développement durable",
           en: "Empowerment & Sustainable Development"
@@ -963,7 +997,7 @@
     const TESTIMONIALS = [
       {
         name: "Maman Aline M",
-        img: "https://files.cdn-files-a.com/uploads/12197354/2000_6a2ffa510890a.jpg",
+        img: "images/tem1.jpg",
         role: {
           fr: "Mère de famille, bénéficiaire d’un programme d’autonomisation",
           en: "Mother and beneficiary of an economic empowerment program"
@@ -975,7 +1009,7 @@
       },
       {
         name: "BYAMUNGU NKOLE Nicodem",
-        img: "https://files.cdn-files-a.com/uploads/12197354/2000_6a2ffc5bcb87a.jpg",
+        img: "images/tem2.jpg",
         role: {
           fr: "Parent d’élève dans une école communautaire",
           en: "Parent of a student in a community school"
@@ -986,7 +1020,7 @@
         }
       },
       {
-        name: "Aline K.",
+        name: "Darline K.",
         img: "https://files.cdn-files-a.com/admin/system_photos_stock/2000_system_photo_695354f896146.png",
         role: {
           fr: "Jeune femme, participante à une action de santé communautaire",
